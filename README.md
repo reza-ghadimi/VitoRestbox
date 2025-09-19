@@ -32,9 +32,9 @@
 var result = await VitoRestboxRequest
     .New(httpClient)
     .To("https://api.example.com/users")
-    .Post(new { name = "Reza" })
     .WithBearerToken("your-token")
     .WithHeader("X-Custom", "value")
+    .Post(new { name = "Reza" })
     .WithTimeout(10)
     .SuppressExceptions()
     .BeforeSend(req => Console.WriteLine($"Sending: {req.RequestUri}"))
