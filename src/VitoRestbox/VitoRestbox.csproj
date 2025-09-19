@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net9.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<Version>1.0.0</Version>
+		<Authors>Reza Ghadimi</Authors>
+		<Company>Reza Ghadimi</Company>
+		<PackageId>VitoRestbox</PackageId>
+		<Title>VitoRestbox</Title>
+		<Description>
+			VitoRestbox is a fluent, lightweight HTTP request builder for .NET, designed to simplify REST API calls and enrich your application's communication with external services. Inspired by the Latin word "vita" (life), it brings clarity, vitality, and composability to your code.
+		</Description>
+		<PackageTags>results;fluent;error-handling;success;dotnet;library</PackageTags>
+		<RepositoryUrl>https://github.com/reza-ghadimi/VitoRestbox</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageProjectUrl>https://github.com/reza-ghadimi/VitoRestbox</PackageProjectUrl>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageIcon>logo.png</PackageIcon>
+		<PackageIconUrl>https://github.com/reza-ghadimi/VitoRestbox/raw/main/logo.png</PackageIconUrl>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="docs\logo.png" Pack="true" PackagePath="logo.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Http" Version="9.0.9" />
+	</ItemGroup>
+
+</Project>
