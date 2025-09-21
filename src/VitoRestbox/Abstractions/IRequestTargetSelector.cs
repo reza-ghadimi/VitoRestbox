@@ -1,6 +1,7 @@
-﻿namespace VitoRestbox.Abstractions;
-
-public interface IRequestTargetSelector
+﻿namespace VitoRestbox.Abstractions
 {
-	IRequestBuilder To(string? value = null);
+	public interface IRequestTargetSelector
+	{
+		IRequestBuilder To(string? value = null);
+	}
 }

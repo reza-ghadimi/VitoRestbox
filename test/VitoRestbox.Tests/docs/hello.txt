@@ -1,0 +1,6 @@
+Hello from Reza Ghadimi!
+
+This file was uploaded as part of a test using VitoRestbox's fluent HTTP client.
+It contains plain text content and is used to verify multipart/form-data handling.
+
+Timestamp: 2025-09-21

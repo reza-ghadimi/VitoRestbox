@@ -1,10 +1,13 @@
-﻿namespace VitoRestbox.Abstractions;
+﻿using System;
 
-public interface IHeaderBuilder
+namespace VitoRestbox.Abstractions
 {
-	IRequestBuilder WithBearerToken(string token);
-	IRequestBuilder WithHeader(string key, string value);
-	IRequestBuilder WithAuthentication(string scheme, string token);
+	public interface IHeaderBuilder
+	{
+		IRequestBuilder WithBearerToken(string token);
+		IRequestBuilder WithHeader(string key, string value);
+		IRequestBuilder WithAuthentication(string scheme, string token);
 
-	IRequestBuilder WithHeaders(params Action<HeaderBuilder>[] headerActions);
+		IRequestBuilder WithHeaders(params Action<HeaderBuilder>[] headerActions);
+	}
 }

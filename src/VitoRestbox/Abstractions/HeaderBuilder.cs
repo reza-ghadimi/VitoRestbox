@@ -1,14 +1,17 @@
-﻿namespace VitoRestbox.Abstractions;
+﻿using System.Collections.Generic;
 
-public class HeaderBuilder
+namespace VitoRestbox.Abstractions
 {
-	private readonly Dictionary<string, string> _headers = new();
-
-	public HeaderBuilder Add(string key, string value)
+	public class HeaderBuilder
 	{
-		_headers[key] = value;
-		return this;
-	}
+		private readonly Dictionary<string, string> _headers = new();
 
-	internal IReadOnlyDictionary<string, string> Build() => _headers;
+		public HeaderBuilder Add(string key, string value)
+		{
+			_headers[key] = value;
+			return this;
+		}
+
+		internal IReadOnlyDictionary<string, string> Build() => _headers;
+	}
 }

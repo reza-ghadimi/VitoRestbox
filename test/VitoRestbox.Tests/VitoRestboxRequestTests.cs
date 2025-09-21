@@ -1,11 +1,11 @@
-﻿using Xunit;
-using System;
+﻿using System;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using VitoRestbox.Tests.Handlers;
 using VitoRestbox.Tests.Models;
+using Xunit;
 
 namespace VitoRestbox.Tests;
 
@@ -16,7 +16,7 @@ public class VitoRestboxRequestTests
 		PropertyNameCaseInsensitive = true
 	};
 
-	private HttpClient CreateClient(HttpStatusCode status = HttpStatusCode.OK, object? responseBody = null)
+	private HttpClient CreateClient(HttpStatusCode status = HttpStatusCode.OK, object responseBody = null)
 	{
 		var handler = new FakeHandler(status, responseBody ?? new UserModel { Id = 1, Name = "Reza" });
 		return new HttpClient(handler) { BaseAddress = new Uri("http://localhost:5000") };
@@ -99,7 +99,7 @@ public class VitoRestboxRequestTests
 	public void Should_Inject_Bearer_Token()
 	{
 		var client = CreateClient();
-		string? scheme = null, token = null;
+		string scheme = null, token = null;
 
 		var request = VitoRestboxRequest
 			.New(client)
@@ -140,6 +140,7 @@ public class VitoRestboxRequestTests
 	public void Should_Trigger_OnFailure()
 	{
 		var client = CreateClient(HttpStatusCode.BadRequest);
+
 		bool failureCalled = false;
 
 		Assert.Throws<HttpRequestException>(() =>

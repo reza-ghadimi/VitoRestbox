@@ -75,6 +75,34 @@ internal class Program
 			return Results.NoContent();
 		});
 
+		// POST file upload
+		app.MapPost("/api/upload", async (HttpRequest request) =>
+		{
+			var form = await request.ReadFormAsync();
+
+			var file = form.Files.GetFile("file");
+			var username = form["username"].ToString();
+
+			if (file is null || file.Length == 0)
+			{
+				return Results.BadRequest("File is missing.");
+			}
+
+			var filePath = Path.Combine(Path.GetTempPath(), file.FileName);
+
+			using var stream = new FileStream(filePath, FileMode.Create);
+			await file.CopyToAsync(stream);
+
+			Console.WriteLine($"File name: {file.FileName}");
+
+			return Results.Ok(new
+			{
+				Message = "File uploaded successfully.",
+				FileName = file.FileName,
+				Username = username
+			});
+		});
+
 		app.Run();
 	}
 }

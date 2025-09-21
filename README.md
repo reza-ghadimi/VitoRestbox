@@ -3,7 +3,7 @@
 
 # 📘 VitoRestbox
 
-**VitoRestbox** is a clean, expressive HTTP request builder for .NET, designed to simplify REST API calls and enrich your application's communication with external services. Inspired by the name Vito—derived from the Latin word *vita*, meaning “life”—this library brings clarity, vitality, and composability to your HTTP interactions.
+**VitoRestbox** is a clean, expressive HTTP request builder for .NET, designed to simplify REST API calls and enrich your application's communication with external services. Inspired by the Latin word *vita* (“life”), this library brings clarity, vitality, and composability to your HTTP interactions.
 
 ---
 
@@ -22,7 +22,9 @@
 ✅ Timeout configuration with `.WithTimeout(...)`  
 ✅ Exception control with `.SuppressExceptions(...)`  
 ✅ Sync and async execution support  
-✅ Works seamlessly with `HttpClient` and DI containers
+✅ Works seamlessly with `HttpClient` and DI containers  
+✅ **Multipart file upload support** via `.PostMultipart(...)`, `.PutMultipart(...)`, `.PatchMultipart(...)`  
+✅ **Multi-framework compatibility**: supports `.NET 5`, `.NET 6`, `.NET 7`, `.NET 8`, `.NET 9`
 
 ---
 
@@ -46,9 +48,43 @@ var result = await VitoRestboxRequest
 
 ---
 
+## 📤 File Uploads
+
+VitoRestbox supports multipart file uploads using `.PostMultipart(...)`, `.PutMultipart(...)`, and `.PatchMultipart(...)`. You can send files, form fields, and binary content with ease:
+
+```csharp
+await VitoRestboxRequest
+    .New(httpClient)
+    .To("api/upload")
+    .PostMultipart(form =>
+    {
+        form.Add(new StringContent("Reza"), "username");
+        form.Add(new ByteArrayContent(fileBytes), "file", "hello.txt");
+    })
+    .SendAsync<UploadResponse>();
+```
+
+You can also simulate real `IFormFile` uploads in tests:
+
+```csharp
+FormFile formFile = await GetFileAsync();
+
+var result = await VitoRestboxRequest
+    .New(httpClient)
+    .To("api/upload")
+    .PostMultipart(form =>
+    {
+        form.Add(new StringContent("Reza"), "username");
+        form.Add(new StreamContent(formFile.OpenReadStream()), "file", formFile.FileName);
+    })
+    .SendAsync<UploadResponseModel>();
+```
+
+---
+
 ## 🧠 Fluent Header Builder
 
-You can inject multiple headers using chained or multiple lambdas:
+Inject multiple headers using chained or multiple lambdas:
 
 ```csharp
 .WithHeaders
@@ -82,6 +118,51 @@ Or use a single chained builder:
 
 ---
 
+## 🧪 Testing
+
+VitoRestbox is fully testable with `xUnit`, `FluentAssertions`, and custom `HttpMessageHandler` mocks. You can simulate file uploads, lifecycle hooks, and error handling with ease.
+
+### ✅ Sample: Uploading a File in Test
+
+```csharp
+[Fact]
+public async Task Should_Upload_Text_File_SuccessfullyAsync()
+{
+    FormFile formFile = await GetFileAsync();
+
+    var result = await VitoRestboxRequest
+        .New(_client)
+        .To("api/upload")
+        .PostMultipart(form =>
+        {
+            form.Add(new StringContent("Reza"), "username");
+            form.Add(new StreamContent(formFile.OpenReadStream()), "file", formFile.FileName);
+        })
+        .SendAsync<UploadResponseModel>();
+
+    Assert.NotNull(result);
+    Assert.Equal("File uploaded successfully.", result.Message);
+    Assert.Equal("hello.txt", result.FileName);
+    Assert.Equal("Reza", result.Username);
+}
+```
+
+---
+
+## 🔄 Framework Compatibility
+
+VitoRestbox supports the following target frameworks:
+
+- `.NET 5.0`
+- `.NET 6.0`
+- `.NET 7.0`
+- `.NET 8.0`
+- `.NET 9.0`
+
+Package dependencies are conditionally resolved to avoid conflicts across versions. This ensures smooth installation and runtime stability regardless of your project’s target.
+
+---
+
 ## 📦 Installation
 
 ```bash
@@ -93,12 +174,6 @@ Or via NuGet Package Manager:
 ```powershell
 Install-Package VitoRestbox
 ```
-
----
-
-## 🧪 Testing
-
-VitoRestbox is fully testable with `xUnit`, `FluentAssertions`, and custom `HttpMessageHandler` mocks. See `VitoRestboxRequestTests.cs` for examples.
 
 ---
 
@@ -122,3 +197,4 @@ In Latin, *vita* means "life"—and VitoRestbox aims to bring life to your API c
 MIT License
 
 ---
+
